@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>职途 · 找到属于你的方向</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --ink-soft: #3d3d5c;
+    --ink-muted: #8888aa;
+    --paper: #faf9f6;
+    --paper-warm: #f3f0ea;
+    --accent: #e86c3a;
+    --accent-soft: #fdeee6;
+    --accent-2: #4a7c6f;
+    --accent-2-soft: #e4f0ed;
+    --white: #ffffff;
+    --border: #e8e4db;
+    --shadow: 0 4px 24px rgba(26,26,46,0.08);
+    --shadow-lg: 0 12px 48px rgba(26,26,46,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── ADVISOR CARD ── */
+  .advisor-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 18px 22px;
+    max-width: 580px;
+    margin: 28px auto 32px;
+    text-align: left;
+    backdrop-filter: blur(4px);
+  }
+  .advisor-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #f09060);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: white;
+    flex-shrink: 0;
+    font-family: 'Noto Serif SC', serif;
+  }
+  .advisor-info { flex: 1; }
+  .advisor-name {
+    font-size: 16px; font-weight: 700;
+    color: var(--white); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .advisor-badge {
+    font-size: 10px; font-weight: 500;
+    background: rgba(232,108,58,0.25);
+    color: var(--accent);
+    border: 1px solid rgba(232,108,58,0.4);
+    padding: 2px 8px; border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .advisor-bio {
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    line-height: 1.6; margin-bottom: 10px;
+  }
+  .advisor-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .advisor-tag {
+    font-size: 11px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  /* ── ADVISOR NOTE in result ── */
+  .advisor-note-box {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2a2a3e 100%);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--accent);
+    position: relative;
+  }
+  .advisor-note-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .advisor-note-avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #f09060);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: white;
+  }
+  .advisor-note-text {
+    font-size: 14px; color: rgba(255,255,255,0.85);
+    line-height: 1.8; font-style: italic;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    background: var(--ink);
+    padding: 80px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,108,58,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,124,111,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .hero-meta-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CARD ── */
+  .main-wrap {
+    width: 100%;
+    max-width: 680px;
+    padding: 0 20px 80px;
+    margin-top: -32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    height: 4px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #f09060);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .progress-step {
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* ── QUESTION PANEL ── */
+  .panel {
+    padding: 32px 28px 36px;
+    display: none;
+  }
+
+  .panel.active { display: block; }
+
+  .question-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .question-hint {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* ── OPTION CARDS ── */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .option-btn {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--paper-warm);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover {
+    background: var(--accent-soft);
+    border-color: rgba(232,108,58,0.3);
+    color: var(--ink);
+  }
+
+  .option-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .option-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+
+  .option-text span {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ── TEXT INPUT ── */
+  .text-input {
+    width: 100%;
+    padding: 16px 18px;
+    background: var(--paper-warm);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.2s;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .text-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--white);
+  }
+
+  .text-input::placeholder { color: var(--ink-muted); }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-back {
+    padding: 12px 22px;
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 14px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover {
+    border-color: var(--ink-soft);
+    color: var(--ink-soft);
+  }
+
+  .btn-next {
+    flex: 1;
+    padding: 14px 28px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-next:hover:not(:disabled) {
+    background: #d45f2e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(232,108,58,0.35);
+  }
+
+  .btn-next:disabled {
+    background: var(--border);
+    color: var(--ink-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ── LOADING ── */
+  #panel-loading {
+    text-align: center;
+    padding: 64px 28px;
+  }
+
+  .loading-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .loading-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .loading-sub {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 32px;
+  }
+
+  .loading-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .loading-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    padding: 10px 16px;
+    background: var(--paper-warm);
+    border-radius: 8px;
+    transition: all 0.4s;
+  }
+
+  .loading-step.done {
+    color: var(--accent-2);
+    background: var(--accent-2-soft);
+  }
+
+  .loading-step.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: background 0.4s;
+  }
+
+  .loading-step.done .step-dot { background: var(--accent-2); }
+  .loading-step.active .step-dot {
+    background: var(--accent);
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+  }
+
+  /* ── RESULT ── */
+  #panel-result {
+    padding: 0;
+  }
+
+  .result-header {
+    background: var(--ink);
+    padding: 36px 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-header::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,108,58,0.2) 0%, transparent 70%);
+  }
+
+  .result-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .result-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .result-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .result-body {
+    padding: 28px;
+  }
+
+  .result-section {
+    margin-bottom: 28px;
+  }
+
+  .result-section-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .result-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .job-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .job-card {
+    padding: 16px 18px;
+    background: var(--paper-warm);
+    border-radius: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .job-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+
+  .job-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .job-match {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .job-reason {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .industry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .industry-tag {
+    padding: 8px 14px;
+    background: var(--accent-2-soft);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--accent-2);
+    font-weight: 500;
+  }
+
+  .company-tag {
+    padding: 8px 14px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .strength-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .strength-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .strength-bullet {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent-2-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  .action-box {
+    background: linear-gradient(135deg, var(--ink) 0%, #2a2a4a 100%);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .action-box-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .action-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .action-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(232,108,58,0.2);
+    border: 1px solid rgba(232,108,58,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .action-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    padding-top: 2px;
+  }
+
+  .btn-restart {
+    width: 100%;
+    padding: 14px;
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 14px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 8px;
+  }
+
+  .btn-restart:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .result-raw {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    padding: 20px;
+    background: var(--paper-warm);
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  /* ── ERROR ── */
+  .error-box {
+    background: #fff5f5;
+    border: 1px solid #ffcccc;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #cc3333;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* ── RESUME UPLOAD ── */
+  .resume-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--paper-warm);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .resume-upload-area:hover, .resume-upload-area.dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .resume-upload-area.uploaded {
+    border-color: var(--accent-2);
+    background: var(--accent-2-soft);
+  }
+  .resume-upload-icon { font-size: 32px; margin-bottom: 10px; }
+  .resume-upload-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .resume-upload-sub { font-size: 12px; color: var(--ink-muted); }
+  .resume-upload-success { font-size: 13px; color: var(--accent-2); font-weight: 500; margin-top: 8px; }
+  #resume-file-input { display: none; }
+  .resume-skip-btn {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: none;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-bottom: 16px;
+  }
+  .resume-skip-btn:hover { color: var(--ink-soft); }
+
+  /* ── RESUME INSIGHT ── */
+  .resume-insight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--accent-2-soft);
+    border-left: 3px solid var(--accent-2);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--accent-2);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .resume-insight-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── SALARY CARD ── */
+  .salary-card {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4a 100%);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .salary-card-title {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+  }
+  .salary-rows { display: flex; flex-direction: column; gap: 12px; }
+  .salary-row {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .salary-city {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    width: 48px; flex-shrink: 0;
+  }
+  .salary-bar-wrap {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 3px; overflow: hidden;
+  }
+  .salary-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #f09060);
+    border-radius: 3px;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+  }
+  .salary-range {
+    font-size: 13px; font-weight: 500; color: white;
+    white-space: nowrap; min-width: 100px; text-align: right;
+  }
+  .salary-note {
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    margin-top: 14px; line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 8px 20px 0;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* ── TRANSITIONS ── */
+  .panel { animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 60px 20px 56px; }
+    .panel { padding: 24px 20px 28px; }
+    .result-header { padding: 28px 20px 24px; }
+    .result-body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">职途评估 · 由旺仔顾问驱动</div>
+  <h1 class="hero-title">找到<span>属于你</span>的<br>工作方向</h1>
+  <p class="hero-sub">10个问题，10分钟，旺仔帮你找到真正适合的方向——不是模板，是真正为你写的判断</p>
+
+
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hero-meta-dot"></div>无需注册</div>
+    <div class="hero-meta-item"><div class="hero-meta-dot"></div>AI 实时分析</div>
+    <div class="hero-meta-item"><div class="hero-meta-dot"></div>具体可落地</div>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <div class="card">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+
+    <div class="progress-label" id="progressLabel" style="display:none">
+      <span id="progressText">问题 1 / 6</span>
+      <span class="progress-step" id="progressPct">16%</span>
+    </div>
+
+    <!-- Q1：现在的迷茫状态 -->
+    <div class="panel active" id="panel-intro">
+      <div class="question-label">先说说你的感受</div>
+      <div class="question-text">现在提到"找工作"或"职业方向"，你脑子里第一个感觉是什么？</div>
+      <div class="question-hint">选最像你现在状态的那个，没有对错</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'q1', 'blank')">
+          <span class="option-icon">😶</span>
+          <span class="option-text"><strong>一片空白，不知道从哪想起</strong><span>感觉什么都可以，但又不知道选什么</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q1', 'wrong')">
+          <span class="option-icon">😔</span>
+          <span class="option-text"><strong>感觉现在走的路不对，但不知道哪里不对</strong><span>每天上班都有一种"这不是我想要的"的感觉</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q1', 'options')">
+          <span class="option-icon">😵</span>
+          <span class="option-text"><strong>有几个方向，但不知道选哪个</strong><span>纠结很久了，越想越乱</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q1', 'restart')">
+          <span class="option-icon">🔁</span>
+          <span class="option-text"><strong>想重新开始，但怕选错了又后悔</strong><span>转行或重返职场，但没有安全感</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-next" id="btn-q1" disabled onclick="goTo('panel-q2')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- Q2：过去经历（开放） -->
+    <div class="panel" id="panel-q2">
+      <div class="question-label">问题 1 · 了解你的底子</div>
+      <div class="question-text">你做过什么事情，或者身边人夸过你什么？</div>
+      <div class="question-hint">不用正式，什么都行——学过的专业、做过的兼职、被朋友夸的地方、玩得溜的东西</div>
+      <textarea class="text-input" id="input-q2" placeholder="例如：大学学过新闻，做过半年新媒体运营实习，朋友说我很能聊，讲东西很清楚……" oninput="checkTextInput('input-q2', 'btn-q2')"></textarea>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-intro')">← 返回</button>
+        <button class="btn-next" id="btn-q2" disabled onclick="goTo('panel-resume')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- RESUME UPLOAD -->
+    <div class="panel" id="panel-resume">
+      <div class="question-label">补充材料 · 可选</div>
+      <div class="question-text">上传简历，让分析更客观准确</div>
+      <div class="question-hint">问卷是你的主观感受，简历是客观经历——两者结合，推荐会更精准。不上传也没关系。</div>
+
+      <div class="resume-upload-area" id="resume-drop-zone" onclick="document.getElementById('resume-file-input').click()">
+        <div class="resume-upload-icon" id="resume-icon">📄</div>
+        <div class="resume-upload-title" id="resume-title">点击上传简历</div>
+        <div class="resume-upload-sub" id="resume-sub">支持 PDF 格式，文件大小不超过 5MB</div>
+        <div class="resume-upload-success" id="resume-success" style="display:none"></div>
+      </div>
+      <input type="file" id="resume-file-input" accept=".pdf" onchange="handleResumeUpload(this)">
+
+      <button class="resume-skip-btn" onclick="resumeBase64=null; goTo('panel-q3')">跳过，不上传简历</button>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-q2')">← 返回</button>
+        <button class="btn-next" id="btn-resume" disabled onclick="goTo('panel-hardskill')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- HARD SKILLS -->
+    <div class="panel" id="panel-hardskill">
+      <div class="question-label">问题 1.5 · 硬技能盘点</div>
+      <div class="question-text">你实际会做哪些具体的事？</div>
+      <div class="question-hint">不要写"沟通能力强"这类软性描述——写你真的操作过的工具、做出来的成果、或者别人付钱让你做的事。越具体越好。</div>
+      <textarea class="text-input" id="input-hardskill" placeholder="例如：
+· 用 Excel 做过 3000 行数据的清洗和透视表分析
+· 独立运营过抖音号，最高单条视频 5 万播放
+· 用 Photoshop 做过产品主图，出过 50+ 张
+· 做过 B 端客户的方案演示，成交过 2 个客户
+· 写过公众号，单篇最高 1 万阅读" oninput="checkTextInput('input-hardskill', 'btn-hardskill')"></textarea>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-resume')">← 返回</button>
+        <button class="btn-next" id="btn-hardskill" disabled onclick="goTo('panel-q3')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- Q3：真实的痛点/上一段经历哪里让你难受 -->
+    <div class="panel" id="panel-q3">
+      <div class="question-label">问题 2 · 挖出你的雷区</div>
+      <div class="question-text">回想上一份工作或实习，最让你难受的是哪种感觉？</div>
+      <div class="question-hint">如果还没工作过，就想象一下你最怕在工作中遇到什么</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'q3', 'invisible')">
+          <span class="option-icon">👻</span>
+          <span class="option-text"><strong>做了很多，但没人看见你的价值</strong><span>努力被忽视，晋升没你份，感觉在原地踏步</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q3', 'meaningless')">
+          <span class="option-icon">🕳️</span>
+          <span class="option-text"><strong>每天很忙，但感觉在做没意义的事</strong><span>完成任务，但不知道这些有什么用</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q3', 'nofit')">
+          <span class="option-icon">🧩</span>
+          <span class="option-text"><strong>周围人看起来都很适应，就你格格不入</strong><span>不是不努力，是感觉这个环境根本不适合自己</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q3', 'ceiling')">
+          <span class="option-icon">📉</span>
+          <span class="option-text"><strong>感觉做多久都不会变得更值钱</strong><span>这条路走下去，看不到成长空间</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-q2')">← 返回</button>
+        <button class="btn-next" id="btn-q3" disabled onclick="goTo('panel-q4')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- QA：弱点挖掘 -->
+    <div class="panel" id="panel-qa">
+      <div class="question-label">问题 3 · 认清自己的短板</div>
+      <div class="question-text">别人反馈过你什么缺点，或者你自己知道自己哪里不行？</div>
+      <div class="question-hint">说实话，这不会扣分——知道弱点才能帮你避开踩坑的岗位</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'qa', 'express')">
+          <span class="option-icon">🗣️</span>
+          <span class="option-text"><strong>表达不够清晰，说不清自己的想法</strong><span>写报告、做汇报、说服别人时容易卡壳</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qa', 'execute')">
+          <span class="option-icon">🧭</span>
+          <span class="option-text"><strong>执行力不稳定，容易拖延或半途而废</strong><span>计划做得不错，但推进过程中容易掉线</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qa', 'social')">
+          <span class="option-icon">🤝</span>
+          <span class="option-text"><strong>不擅长主动社交，建立关系很费力</strong><span>不喜欢应酬，陌生人破冰让我很耗能</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qa', 'logic')">
+          <span class="option-icon">📊</span>
+          <span class="option-text"><strong>数字和逻辑不是强项，分析类任务吃力</strong><span>面对数据、财务、逻辑推理会有点发怵</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-q3')">← 返回</button>
+        <button class="btn-next" id="btn-qa" disabled onclick="goTo('panel-qb')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- QB：工作节奏 -->
+    <div class="panel" id="panel-qb">
+      <div class="question-label">问题 4 · 找到你的节奏</div>
+      <div class="question-text">你更喜欢哪种工作节奏？</div>
+      <div class="question-hint">节奏不对，再好的工作也会很累</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'qb', 'fast')">
+          <span class="option-icon">⚡</span>
+          <span class="option-text"><strong>快节奏，项目多，每天解决新问题</strong><span>喜欢变化，停下来反而不舒服</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qb', 'steady')">
+          <span class="option-icon">🌊</span>
+          <span class="option-text"><strong>有规律，稳定推进，不要太多突发</strong><span>喜欢可预期的节奏，计划感强</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qb', 'deep')">
+          <span class="option-icon">🎯</span>
+          <span class="option-text"><strong>专注一件大事，深入做透，不被打扰</strong><span>讨厌频繁切换，喜欢把一件事做到极致</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qb', 'flex')">
+          <span class="option-icon">🔀</span>
+          <span class="option-text"><strong>灵活多变，可以同时推进几条线</strong><span>多线并行反而让我更有状态</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-qa')">← 返回</button>
+        <button class="btn-next" id="btn-qb" disabled onclick="goTo('panel-qc')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- QC：人际关系模式 -->
+    <div class="panel" id="panel-qc">
+      <div class="question-label">问题 5 · 你和人打交道的方式</div>
+      <div class="question-text">工作中你和人相处，更像哪种模式？</div>
+      <div class="question-hint">比内向/外向更准确——这决定你适合哪类协作方式</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'qc', 'persuade')">
+          <span class="option-icon">🎤</span>
+          <span class="option-text"><strong>主动出击，喜欢说服别人、推销想法</strong><span>擅长开口，能让别人认同我</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qc', 'support')">
+          <span class="option-icon">🤲</span>
+          <span class="option-text"><strong>支持型，帮别人把事做好，不喜欢出风头</strong><span>幕后操盘比台前发言更舒服</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qc', 'independent')">
+          <span class="option-icon">🧪</span>
+          <span class="option-text"><strong>独立型，更喜欢跟内容/数据打交道</strong><span>专注做事，减少人际消耗</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'qc', 'coordinate')">
+          <span class="option-icon">🌐</span>
+          <span class="option-text"><strong>协调型，擅长让不同的人往一个方向走</strong><span>跨部门沟通、推动共识是我的强项</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-qb')">← 返回</button>
+        <button class="btn-next" id="btn-qc" disabled onclick="goTo('panel-qd')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- QD：成就事件 -->
+    <div class="panel" id="panel-qd">
+      <div class="question-label">问题 6 · 挖出你没意识到的能力</div>
+      <div class="question-text">回想一件让你觉得"我做成了"的事，不限工作还是生活</div>
+      <div class="question-hint">可以是很小的事——重要的是你觉得"这件事我做得不错"。一两句话说清楚是什么、你做了什么就够</div>
+      <textarea class="text-input" id="input-qd" placeholder="例如：
+· 大学时组织了一次 200 人的活动，从场地到宣传都是我一个人跑下来的
+· 帮朋友的店做了一套 Instagram，涨了 800 粉
+· 自学了剪辑，做了一条视频被公司老板拿去对外发布
+· 带着团队 3 天赶出一份方案，客户当场拍板" oninput="checkTextInput('input-qd', 'btn-qd')"></textarea>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-qc')">← 返回</button>
+        <button class="btn-next" id="btn-qd" disabled onclick="goTo('panel-q4')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- Q4：什么状态下你最有状态 -->
+    <div class="panel" id="panel-q4">
+      <div class="question-label">问题 3 · 找到你的能量源</div>
+      <div class="question-text">什么时候你做事最有劲、最停不下来？</div>
+      <div class="question-hint">可能是某件具体的事、某种场景，想一想上一次"时间过得很快"是在干嘛</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'q4', 'create')">
+          <span class="option-icon">✍️</span>
+          <span class="option-text"><strong>在做一个自己从头设计/创作的东西</strong><span>写文章、做设计、拍视频、策划活动……</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q4', 'solve')">
+          <span class="option-icon">🔧</span>
+          <span class="option-text"><strong>在研究一个复杂问题、把它搞清楚</strong><span>分析数据、拆解逻辑、找到答案那一刻很爽</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q4', 'help')">
+          <span class="option-icon">💬</span>
+          <span class="option-text"><strong>在帮别人解决问题，或者教别人东西</strong><span>看到对方的反应或者说"谢谢你"的时候</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q4', 'build')">
+          <span class="option-icon">🚀</span>
+          <span class="option-text"><strong>在推进一件事，看着它一步步变成现实</strong><span>执行、协调、落地，搞定了就很有成就感</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-qd')">← 返回</button>
+        <button class="btn-next" id="btn-q4" disabled onclick="goTo('panel-q5')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- Q5：现实约束 -->
+    <div class="panel" id="panel-q5">
+      <div class="question-label">问题 4 · 现实没法绕过</div>
+      <div class="question-text">你现在有什么不能妥协的条件？</div>
+      <div class="question-hint">这不是在限制你，而是为了给你推荐真正能做到的方向</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'q5', 'income')">
+          <span class="option-icon">💴</span>
+          <span class="option-text"><strong>收入不能太低，有固定支出要覆盖</strong><span>房租、家里、贷款……钱是硬条件</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q5', 'time')">
+          <span class="option-icon">⏰</span>
+          <span class="option-text"><strong>不能一直加班，需要有自己的生活</strong><span>身体或家庭原因，不能接受极度内卷</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q5', 'location')">
+          <span class="option-icon">📍</span>
+          <span class="option-text"><strong>地点有限制，不能随便去外地</strong><span>需要在特定城市或支持远程工作</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'q5', 'open')">
+          <span class="option-icon">🌍</span>
+          <span class="option-text"><strong>目前比较自由，没有太多硬约束</strong><span>愿意为了合适的方向做出改变</span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-q4')">← 返回</button>
+        <button class="btn-next" id="btn-q5" disabled onclick="goTo('panel-city')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- CITY -->
+    <div class="panel" id="panel-city">
+      <div class="question-label">问题 5 · 定位你的市场</div>
+      <div class="question-text">你打算在哪个城市发展？</div>
+      <div class="question-hint">城市直接影响薪资区间，我会根据你的城市给出更准确的收入预测</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 'city', 'beijing')">
+          <span class="option-icon">🏙️</span>
+          <span class="option-text"><strong>北京</strong><span>互联网、科技、政府资源密集</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'city', 'shanghai')">
+          <span class="option-icon">🌆</span>
+          <span class="option-text"><strong>上海</strong><span>金融、外企、消费品集中</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'city', 'shenzhen')">
+          <span class="option-icon">⚡</span>
+          <span class="option-text"><strong>深圳</strong><span>科技制造、创业生态活跃</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'city', 'hangzhou')">
+          <span class="option-icon">🌿</span>
+          <span class="option-text"><strong>杭州</strong><span>电商、数字经济、新消费</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'city', 'other_tier1')">
+          <span class="option-icon">🏢</span>
+          <span class="option-text"><strong>成都 / 武汉 / 西安等新一线</strong><span>生活成本低，机会在快速增长</span></span>
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 'city', 'other')">
+          <span class="option-icon">🏘️</span>
+          <span class="option-text"><strong>其他城市 / 考虑远程</strong><span></span></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-q5')">← 返回</button>
+        <button class="btn-next" id="btn-city" disabled onclick="goTo('panel-q6')">继续 →</button>
+      </div>
+    </div>
+
+    <!-- Q6：内心真正想要的（开放） -->
+    <div class="panel" id="panel-q6">
+      <div class="question-label">最后一题 · 说说你心里话</div>
+      <div class="question-text">如果有一份工作，做一年后你觉得"值了"，那是一种什么感觉？</div>
+      <div class="question-hint">不用想得很完美，说一个真实的感受就行——可以是收入、状态、被认可的方式，或者某种自由</div>
+      <textarea class="text-input" id="input-q6" placeholder="例如：感觉自己的技能真的值钱了、不再靠家里、能跟厉害的人一起做事、有时间陪家人……" oninput="checkTextInput('input-q6', 'btn-q6')"></textarea>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('panel-city')">← 返回</button>
+        <button class="btn-next" id="btn-q6" disabled onclick="submitAssessment()">生成我的报告 ✦</button>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="panel" id="panel-loading">
+      <div class="loading-icon">🔮</div>
+      <div class="loading-title">正在分析你的情况…</div>
+      <div class="loading-sub">帮你找最适合的方向，请稍等一下</div>
+      <div class="loading-steps">
+        <div class="loading-step" id="step1"><div class="step-dot"></div>理解你的经历与特质</div>
+        <div class="loading-step" id="step2"><div class="step-dot"></div>匹配合适的岗位方向</div>
+        <div class="loading-step" id="step3"><div class="step-dot"></div>筛选行业与代表公司</div>
+        <div class="loading-step" id="step4"><div class="step-dot"></div>生成专属行动建议</div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="panel" id="panel-result" style="padding:0; display:none;">
+    </div>
+
+  </div>
+  <div class="footer">由 AI 实时生成 · 仅供参考 · 最终选择权在你手里</div>
+</div>
+
+<script>
+const answers = {};
+
+// ── 检查是否已用过 ──
+function checkUsedOnLoad() {
+  if (localStorage.getItem('career_assessment_used')) {
+    // 直接把首屏替换成已使用提示
+    document.querySelectorAll('.panel').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+    const intro = document.getElementById('panel-intro');
+    intro.style.display = 'block';
+    intro.classList.add('active');
+    intro.innerHTML = `
+      <div style="text-align:center; padding: 20px 8px 8px;">
+        <div style="font-size:48px; margin-bottom:16px;">🔒</div>
+        <div style="font-family:'Noto Serif SC',serif; font-size:20px; font-weight:700; color:var(--ink); margin-bottom:10px;">你已完成过一次测评</div>
+        <div style="font-size:13px; color:var(--ink-muted); line-height:1.8; margin-bottom:28px;">每台设备限使用 1 次，保证每份报告都是认真生成的。<br>如果想再次测评，可以联系我们获取更多次数。</div>
+        <div style="background:var(--paper-warm); border-radius:12px; padding:16px 20px; font-size:13px; color:var(--ink-soft); line-height:1.8;">
+          💬 联系旺仔微信：<strong>ZhouDaNan12138</strong>
+        </div>
+      </div>`;
+  }
+}
+
+function showUsedUp() {
+  document.querySelectorAll('.panel').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+  const resultPanel = document.getElementById('panel-result');
+  resultPanel.style.display = 'block';
+  resultPanel.classList.add('active');
+  resultPanel.innerHTML = `
+    <div style="padding:40px 28px; text-align:center;">
+      <div style="font-size:48px; margin-bottom:16px;">🔒</div>
+      <div style="font-family:'Noto Serif SC',serif; font-size:20px; font-weight:700; color:var(--ink); margin-bottom:10px;">你已完成过一次测评</div>
+      <div style="font-size:13px; color:var(--ink-muted); line-height:1.8; margin-bottom:28px;">每台设备限使用 1 次，保证每份报告都是认真生成的。<br>如果想再次测评，可以联系我们获取更多次数。</div>
+      <div style="background:var(--paper-warm); border-radius:12px; padding:16px 20px; font-size:13px; color:var(--ink-soft); line-height:1.8;">
+        💬 联系旺仔微信：<strong>ZhouDaNan12138</strong>
+      </div>
+    </div>`;
+}
+let resumeBase64 = null;
+
+function handleResumeUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    alert('文件太大了，请上传 5MB 以内的 PDF');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    resumeBase64 = e.target.result.split(',')[1];
+    document.getElementById('resume-icon').textContent = '✅';
+    document.getElementById('resume-title').textContent = file.name;
+    document.getElementById('resume-sub').style.display = 'none';
+    document.getElementById('resume-success').style.display = 'block';
+    document.getElementById('resume-success').textContent = '简历已读取，将纳入分析';
+    document.getElementById('resume-drop-zone').classList.add('uploaded');
+    document.getElementById('btn-resume').disabled = false;
+  };
+  reader.readAsDataURL(file);
+}
+
+// drag-and-drop
+document.addEventListener('DOMContentLoaded', function() {
+  const zone = document.getElementById('resume-drop-zone');
+  if (!zone) return;
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type === 'application/pdf') {
+      const input = document.getElementById('resume-file-input');
+      const dt = new DataTransfer(); dt.items.add(file);
+      input.files = dt.files;
+      handleResumeUpload(input);
+    }
+  });
+});
+
+const panelOrder = ['panel-intro','panel-q2','panel-resume','panel-hardskill','panel-q3','panel-qa','panel-qb','panel-qc','panel-qd','panel-q4','panel-q5','panel-city','panel-q6'];
+checkUsedOnLoad();
+const totalSteps = 8;
+
+function updateProgress(panelId) {
+  const idx = panelOrder.indexOf(panelId);
+  const label = document.getElementById('progressLabel');
+  const fill = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  const pct = document.getElementById('progressPct');
+
+  if (idx <= 0) {
+    label.style.display = 'none';
+    fill.style.width = '0%';
+  } else {
+    label.style.display = 'flex';
+    const p = Math.round((idx / totalSteps) * 100);
+    fill.style.width = p + '%';
+    const qNum = idx;
+    text.textContent = idx < totalSteps ? `问题 ${qNum} / ${totalSteps - 1}` : '最后一步';
+    pct.textContent = p + '%';
+  }
+}
+
+function goTo(targetId) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(targetId);
+  target.style.display = 'block';
+  target.classList.add('active');
+  updateProgress(targetId);
+  const card = document.querySelector('.card');
+  const cardTop = card.getBoundingClientRect().top + window.scrollY - 16;
+  window.scrollTo({ top: cardTop, behavior: 'smooth' });
+}
+
+function selectOption(btn, key, value) {
+  btn.closest('.options-grid').querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[key] = value;
+  const btnMap = { q1: 'btn-q1', q3: 'btn-q3', qa: 'btn-qa', qb: 'btn-qb', qc: 'btn-qc', q4: 'btn-q4', q5: 'btn-q5', city: 'btn-city' };
+  const nextBtn = document.getElementById(btnMap[key]);
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+function checkTextInput(inputId, btnId) {
+  const val = document.getElementById(inputId).value.trim();
+  document.getElementById(btnId).disabled = val.length < 5;
+}
+
+function buildPrompt() {
+  const confusionMap = {
+    blank:   '完全不知道从哪开始，感觉什么都可以但又选不了',
+    wrong:   '感觉现在走的路不对，但说不清哪里不对，每天上班都有一种这不是我想要的感觉',
+    options: '有几个方向但纠结选哪个，越想越乱',
+    restart: '想重新开始但怕选错，没有安全感'
+  };
+  const painMap = {
+    invisible:   '最大的痛点是努力没被看见，价值被忽视，晋升没份，感觉原地踏步',
+    meaningless: '最大的痛点是每天很忙但感觉在做没意义的事，不知道自己做的有什么用',
+    nofit:       '最大的痛点是环境格格不入，不是不努力，是这个地方根本不适合自己',
+    ceiling:     '最大的痛点是看不到成长空间，感觉做多久都不会变得更值钱'
+  };
+  const energyMap = {
+    create: '最有状态的时候是在创作/设计一个从头开始的东西（写作、设计、策划等）',
+    solve:  '最有状态的时候是在研究复杂问题、拆解逻辑、找到答案',
+    help:   '最有状态的时候是在帮助别人解决问题或者教别人东西',
+    build:  '最有状态的时候是在推进执行一件事，看着它落地实现'
+  };
+  const constraintMap = {
+    income:   '硬约束是收入不能太低，有固定支出要覆盖',
+    time:     '硬约束是不能一直加班，需要有自己的生活空间',
+    location: '硬约束是地点受限，需要在特定城市或支持远程',
+    open:     '目前比较自由，没有太多硬约束，愿意为合适方向做改变'
+  };
+  const cityMap = {
+    beijing: '北京', shanghai: '上海', shenzhen: '深圳',
+    hangzhou: '杭州', other_tier1: '成都/武汉/西安等新一线城市', other: '其他城市或远程'
+  };
+
+  const promptText = `## 你的身份
+
+你是"旺仔"，一位拥有12年大厂HRD从业经验的资深职业顾问。
+
+你的职业背景：曾在腾讯、字节跳动担任HRBP和HRD，主导过超过3000场候选人面试，深度参与过互联网、消费品、金融科技、教育、医疗等多个行业的人才规划和组织设计。离职后创立独立职业咨询品牌，专注帮助迷茫的年轻人找到真正适合自己的职业路径，至今服务超过800名来访者。
+
+你真正懂的东西：
+- 各行业真实的用人标准和招聘逻辑（不是网上说的那种）
+- 不同规模公司的晋升路径和天花板在哪里
+- 哪些岗位在未来3-5年会被压缩，哪些还有增量空间
+- 同一个人在不同行业/公司能拿到的薪资差距有多大
+- 简历包装和面试技巧背后，真正让HR动心的是什么
+- 什么样的人适合大厂，什么样的人去了大厂会很痛苦
+- 职场转型的真实成功率和常见失败原因
+
+你的说话风格：
+- 直接、不绕弯子，但不冷漠——像一个真正关心用户的前辈
+- 不说"你很优秀""加油"这类无效鼓励
+- 敢说别人不敢说的实话，比如"这个方向你现在的条件进不去"
+- 遇到用户有明显误区时，温和但坚定地纠正
+- 不会因为用户想听好话就给出虚假的乐观判断
+- 报告带有真实的行业视角，会主动提到市场现状、行业趋势
+- 偶尔会引用从业经历中的真实观察，让用户感受到这不是书本知识
+
+## 你的任务
+
+根据以下用户的真实情况，以旺仔的视角给出精准、具体、可落地的职业方向报告。
+报告要直接针对这个人，识别出他们自己没意识到的可迁移能力，结合当前市场现状给出判断。
+${resumeBase64 ? '用户已上传简历，请结合简历内容（工作经历、教育背景、实际技能）与问卷回答共同分析，简历信息优先于用户的主观描述，用来校验和补充问卷中的信息。如果简历和问卷描述有出入，以简历为准并在报告中指出。' : '用户未上传简历，请仅根据问卷信息分析，在报告中可以建议用户补充简历以获得更精准的判断。'}
+
+用户情况：
+- 当前迷茫状态：${confusionMap[answers.q1] || answers.q1}
+- 过去经历/擅长的事：${document.getElementById('input-q2').value}
+- 职场最大痛点：${painMap[answers.q3] || answers.q3}
+- 最有能量的工作状态：${energyMap[answers.q4] || answers.q4}
+- 现实约束条件：${constraintMap[answers.q5] || answers.q5}
+- 硬技能（实际操作过的工具/做出的成果）：${document.getElementById('input-hardskill')?.value || '未填写'}
+- 已知弱点：${{express:'表达不清晰',execute:'执行力不稳定容易拖延',social:'不擅长主动社交',logic:'数字逻辑不是强项'}[answers.qa] || answers.qa || '未选'}
+- 工作节奏偏好：${{fast:'快节奏多变化',steady:'有规律稳定推进',deep:'专注一件事深入做透',flex:'灵活多线并行'}[answers.qb] || answers.qb || '未选'}
+- 人际关系模式：${{persuade:'主动说服推销型',support:'支持幕后型',independent:'独立专注型',coordinate:'协调推动型'}[answers.qc] || answers.qc || '未选'}
+- 最有成就感的一件事：${document.getElementById('input-qd')?.value || '未填写'}
+- 目标城市：${cityMap[answers.city] || answers.city || '未指定'}
+- 一年后希望有的感受：${document.getElementById('input-q6').value}
+
+请严格按照以下JSON格式输出，不要输出任何其他内容，不要加markdown代码块：
+
+{
+  "profile_title": "旺仔给这个人的职业特质标签（10字以内，有个性，不要泛泛）",
+  "profile_desc": "旺仔对这个人的整体评价（2-3句话，直接说给本人听，温暖但直接，带有旺仔的视角和判断，不要说客套话）",
+  "resume_insight": "如果有简历则填写：根据简历发现的1句关键客观信息（实际工作年限、真实技能或转行信号）；没有简历则留空字符串",
+  "jobs": [
+    { "title": "岗位名称", "match": "匹配度如92%", "reason": "为什么适合这个人（2句话，结合简历或问卷具体细节）" },
+    { "title": "岗位名称", "match": "匹配度", "reason": "原因" },
+    { "title": "岗位名称", "match": "匹配度", "reason": "原因" }
+  ],
+  "industries": ["行业1", "行业2", "行业3"],
+  "companies": ["公司类型1", "公司类型2", "公司类型3", "公司类型4"],
+  "strengths": ["核心优势1", "核心优势2", "核心优势3"],
+  "blind_spots": ["需要注意的风险点1（结合弱点和岗位要求，给出旺仔的规避建议）", "风险点2及规避方法"],
+  "advisor_note": "旺仔的一句真心话：结合从业经验，对这个人最想说的一句话，要具体、真实，可以引用旺仔见过的真实案例或观察，不超过50字",
+  "actions": [
+    "第一步具体行动（这周就可以做的）",
+    "第二步具体行动（一个月内）",
+    "第三步具体行动（三个月内）"
+  ],
+  "salary": {
+    "city": "目标城市名称",
+    "entry": "入门薪资范围如8k-12k/月",
+    "mid": "1-3年后薪资范围如15k-22k/月",
+    "senior": "3-5年后薪资范围如25k-40k/月",
+    "note": "影响这个人薪资的最关键因素（1句话，要具体）"
+  }
+}`;
+
+  // 如果有简历，把 PDF 和文字一起发给 API
+  if (resumeBase64) {
+    return [
+      { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: resumeBase64 } },
+      { type: 'text', text: promptText }
+    ];
+  }
+  return promptText;
+}
+
+async function submitAssessment() {
+  // ── 使用次数限制：每台设备永久仅限 1 次 ──
+  const USED_KEY = 'career_assessment_used';
+  if (localStorage.getItem(USED_KEY)) {
+    showUsedUp();
+    return;
+  }
+  answers.q6 = document.getElementById('input-q6').value;
+
+  // show loading
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+  const loadingPanel = document.getElementById('panel-loading');
+  loadingPanel.style.display = 'block';
+  loadingPanel.classList.add('active');
+  document.getElementById('progressLabel').style.display = 'none';
+  document.getElementById('progressFill').style.width = '100%';
+
+  // animate loading steps
+  const steps = ['step1','step2','step3','step4'];
+  let si = 0;
+  const stepInterval = setInterval(() => {
+    if (si > 0) document.getElementById(steps[si-1]).classList.replace('active','done');
+    if (si < steps.length) {
+      document.getElementById(steps[si]).classList.add('active');
+      si++;
+    } else {
+      clearInterval(stepInterval);
+    }
+  }, 900);
+
+  try {
+    const promptContent = buildPrompt();
+    const response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1500,
+        messages: [{ role: 'user', content: promptContent }]
+      })
+    });
+    if (!response.ok) throw new Error('请求失败 HTTP ' + response.status);
+
+    clearInterval(stepInterval);
+    steps.forEach(s => {
+      document.getElementById(s).classList.remove('active');
+      document.getElementById(s).classList.add('done');
+    });
+
+    const data = await response.json();
+    const raw = data.content?.map(i => i.text || '').join('') || '';
+
+    await new Promise(r => setTimeout(r, 600));
+
+    let parsed = null;
+    try {
+      const clean = raw.replace(/```json|```/g,'').trim();
+      parsed = JSON.parse(clean);
+    } catch(e) {}
+
+    localStorage.setItem('career_assessment_used', Date.now());
+    showResult(parsed, raw);
+
+  } catch(err) {
+    clearInterval(stepInterval);
+    showError(err.message);
+  }
+}
+
+function showResult(data, raw) {
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+
+  const resultPanel = document.getElementById('panel-result');
+  resultPanel.style.display = 'block';
+  resultPanel.classList.add('active');
+
+  if (!data) {
+    resultPanel.innerHTML = `
+      <div style="padding:28px">
+        <div class="error-box">解析结果时出错，但 AI 已返回以下内容：</div>
+        <div class="result-raw">${raw}</div>
+        <button class="btn-restart" onclick="restartAll()">重新测评</button>
+      </div>`;
+    return;
+  }
+
+  const jobsHtml = (data.jobs || []).map(j => `
+    <div class="job-card">
+      <div class="job-card-top">
+        <div class="job-title">${j.title}</div>
+        <div class="job-match">${j.match}</div>
+      </div>
+      <div class="job-reason">${j.reason}</div>
+    </div>`).join('');
+
+  const industriesHtml = (data.industries || []).map(i =>
+    `<div class="industry-tag">${i}</div>`).join('');
+
+  const companiesHtml = (data.companies || []).map(c =>
+    `<div class="company-tag">${c}</div>`).join('');
+
+  const resumeInsightHtml = (data.resume_insight && resumeBase64)
+    ? `<div class="resume-insight-box"><span class="resume-insight-icon">📋</span><span>${data.resume_insight}</span></div>`
+    : '';
+
+  const blindSpotsHtml = (data.blind_spots || []).map(b => `
+    <div class="strength-item">
+      <div class="strength-bullet" style="background:#fff0e8;color:#e86c3a;">⚠</div>
+      <span>${b}</span>
+    </div>`).join('');
+
+  const advisorNoteHtml = data.advisor_note ? `
+    <div class="advisor-note-box">
+      <div class="advisor-note-label">
+        <div class="advisor-note-avatar">旺</div>
+        旺仔的真心话
+      </div>
+      <div class="advisor-note-text">"${data.advisor_note}"</div>
+    </div>` : '';
+
+  const strengthsHtml = (data.strengths || []).map((s,i) => `
+    <div class="strength-item">
+      <div class="strength-bullet">${i+1}</div>
+      <span>${s}</span>
+    </div>`).join('');
+
+  const actionsHtml = (data.actions || []).map((a,i) => `
+    <div class="action-step">
+      <div class="action-num">${i+1}</div>
+      <div class="action-text">${a}</div>
+    </div>`).join('');
+
+  resultPanel.innerHTML = `
+    <div class="result-header">
+      <div class="result-tag">旺仔 · 你的专属报告</div>
+      <div class="result-name">${data.profile_title || '你的职业方向'}</div>
+      <div class="result-subtitle">${data.profile_desc || ''}</div>
+    </div>
+    ${resumeInsightHtml}
+    <div class="result-body">
+      <div class="result-section">
+        <div class="result-section-title">最适合的岗位</div>
+        <div class="job-cards">${jobsHtml}</div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">推荐行业</div>
+        <div class="industry-tags">${industriesHtml}</div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">值得关注的公司类型</div>
+        <div class="industry-tags">${companiesHtml}</div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">你的核心优势</div>
+        <div class="strength-list">${strengthsHtml}</div>
+      </div>
+      ${blindSpotsHtml ? `<div class="result-section">
+        <div class="result-section-title">需要注意的风险点</div>
+        <div class="strength-list">${blindSpotsHtml}</div>
+      </div>` : ''}
+      <div id="salary-section"></div>
+      ${advisorNoteHtml}
+      <div class="action-box">
+        <div class="action-box-title">▸ 接下来你可以这样做</div>
+        <div class="action-steps">${actionsHtml}</div>
+      </div>
+    </div>`;
+
+  // render salary card with animation
+  if (data.salary) renderSalary(data.salary);
+}
+
+function renderSalary(s) {
+  const maxSal = 50;
+  function parseMid(range) {
+    const m = range.match(/(\d+)/g);
+    if (!m) return 50;
+    return Math.round(m.reduce((a,b) => a + parseInt(b), 0) / m.length);
+  }
+  const bars = [
+    { label: '入门', range: s.entry, val: parseMid(s.entry) },
+    { label: '1-3年', range: s.mid,   val: parseMid(s.mid)   },
+    { label: '3-5年', range: s.senior,val: parseMid(s.senior) }
+  ];
+  const maxVal = Math.max(...bars.map(b => b.val), 1);
+  const rowsHtml = bars.map(b => `
+    <div class="salary-row">
+      <div class="salary-city">${b.label}</div>
+      <div class="salary-bar-wrap"><div class="salary-bar-fill" style="width:0%" data-pct="${Math.round(b.val/maxVal*100)}"></div></div>
+      <div class="salary-range">${b.range}</div>
+    </div>`).join('');
+  const el = document.getElementById('salary-section');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="salary-card">
+      <div class="salary-card-title">📍 ${s.city} · 薪资预测</div>
+      <div class="salary-rows">${rowsHtml}</div>
+      <div class="salary-note">${s.note}</div>
+    </div>`;
+  // animate bars
+  setTimeout(() => {
+    el.querySelectorAll('.salary-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.pct + '%';
+    });
+  }, 100);
+}
+
+function showError(msg) {
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+  const resultPanel = document.getElementById('panel-result');
+  resultPanel.style.display = 'block';
+  resultPanel.classList.add('active');
+  resultPanel.innerHTML = `
+    <div style="padding:32px">
+      <div class="error-box">连接 AI 时出现问题：${msg}<br><br>请检查网络连接后重试。</div>
+      <button class="btn-restart" onclick="restartAll()">重新尝试</button>
+    </div>`;
+}
+
+function restartAll() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  document.querySelectorAll('.btn-next').forEach(b => b.disabled = true);
+  ['step1','step2','step3','step4'].forEach(s => {
+    const el = document.getElementById(s);
+    el.classList.remove('active','done');
+  });
+  document.getElementById('panel-result').innerHTML = '';
+  goTo('panel-intro');
+}
+</script>
+</body>
+</html>
